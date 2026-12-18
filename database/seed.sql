@@ -80,7 +80,6 @@ INSERT IGNORE INTO claims (
    'dhanushya@campus.edu', 'Verified', FALSE,
    'Verified details with security desk.',
    'Approved for pickup at Tower B Reception with photo ID.', '2026-12-15 11:20:00');
-
 INSERT IGNORE INTO notifications (id, user_id, title, message, type, is_read, created_at) VALUES
   ('NTF-1', 'usr-1', 'Possible Match Found!',
    'Your lost "College Student ID Card" has a potential match: ITM-1002 (Found at Library Courtyard).',
