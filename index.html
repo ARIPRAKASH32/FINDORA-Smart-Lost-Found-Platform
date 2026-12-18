@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FINDORA – Smart Lost &amp; Found Platform</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-eyebrow">Smart Lost &amp; Found Platform</div>
+          <h1 class="hero-title">
+            Find what is <span class="accent">lost.</span><br>
+            Return what is <span class="accent">found.</span>
+          </h1>
+          <p class="hero-subtitle">
+            A centralized web platform connecting people who have lost belongings with people who have found them across colleges, offices, malls, stations, and public spaces.
+          </p>
+
+          <div class="hero-actions">
+            <a href="report.html?type=LOST" class="btn btn-lost btn-lg">Report Lost Item</a>
+            <a href="report.html?type=FOUND" class="btn btn-found btn-lg">Report Found Item</a>
+            <a href="browse.html" class="btn btn-outline btn-lg">Browse Listings</a>
+          </div>
+
+          <form class="hero-search-bar" id="hero-search-form">
+            <input type="text" id="hero-search-input" placeholder="Search by item, category, or location (e.g., ID Card, Library, Keys)...">
+            <button type="submit" class="btn btn-navy">Search</button>
+          </form>
+        </div>
+
+        <aside class="hero-panel">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+            <strong style="font-size:0.95rem;">Live Platform Snapshot</strong>
+            <span class="badge badge-found">Active Network</span>
+          </div>
+
+          <div class="hero-stats-grid" id="hero-stats-grid">
+            <!-- Populated by home.js -->
+          </div>
+
+          <div class="match-preview-box" id="hero-match-preview">
+            <!-- Populated by home.js -->
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- How FINDORA Works -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Workflow &amp; Lifecycle</div>
+            <h2 class="section-title">How FINDORA Works</h2>
+            <p class="section-desc">Example: A student loses an ID card; another student finds it and reports it—verified safely from report to return.</p>
+          </div>
+          <a href="dashboard.html" class="btn btn-outline btn-sm">Explore Role Dashboards</a>
+        </div>
+
+        <div class="workflow-grid">
+          <div class="workflow-step">
+            <span class="step-num">01</span>
+            <h3>Report Lost</h3>
+            <p>Owner submits missing item details, location, date, and private verification clues.</p>
+          </div>
+          <div class="workflow-step">
+            <span class="step-num">02</span>
+            <h3>Report Found</h3>
+            <p>Finder posts found-item details and safe handover counter while keeping contact private.</p>
+          </div>
+          <div class="workflow-step">
+            <span class="step-num">03</span>
+            <h3>Smart Match</h3>
+            <p>System compares category, venue, keywords, and time to suggest possible matches.</p>
+          </div>
+          <div class="workflow-step">
+            <span class="step-num">04</span>
+            <h3>Submit Claim</h3>
+            <p>Owner submits ownership proof (roll no, serial digits, unique marks) for review.</p>
+          </div>
+          <div class="workflow-step">
+            <span class="step-num">05</span>
+            <h3>Verify &amp; Return</h3>
+            <p>Moderator/Admin verifies proof, coordinates handover, and marks the item Returned.</p>
+          </div>
+        </div>
+
+        <div class="status-pipeline">
+          <strong style="font-size:0.84rem;color:var(--ink-secondary);">ITEM STATUS PROGRESSION:</strong>
+          <span class="badge badge-reported">Reported</span>
+          <span class="pipeline-arrow">&rarr;</span>
+          <span class="badge badge-possible-match">Possible Match</span>
+          <span class="pipeline-arrow">&rarr;</span>
+          <span class="badge badge-claim-pending">Claim Pending</span>
+          <span class="pipeline-arrow">&rarr;</span>
+          <span class="badge badge-verified">Verified</span>
+          <span class="pipeline-arrow">&rarr;</span>
+          <span class="badge badge-returned">Returned</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recent Reports -->
+    <section class="section" style="padding-top:12px;">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Community Feed</div>
+            <h2 class="section-title">Recent Lost &amp; Found Reports</h2>
+            <p class="section-desc">Inspect public details or submit a claim if you recognize an item.</p>
+          </div>
+          <a href="browse.html" class="btn btn-primary btn-sm">View All Listings &amp; Filters</a>
+        </div>
+
+        <div class="items-grid" id="recent-items-grid">
+          <!-- Populated by home.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Use Cases & Privacy -->
+    <section class="section" style="padding-top:12px;">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Where It Runs</div>
+            <h2 class="section-title">Built for Shared Public Spaces</h2>
+          </div>
+        </div>
+
+        <div class="venues-strip" style="margin-bottom:28px;">
+          <div class="venue-card">
+            <div class="venue-icon">🎓</div>
+            <strong>Colleges</strong>
+            <p style="font-size:0.8rem;color:var(--ink-muted);margin-top:4px;">ID cards, notebooks, lab keys</p>
+          </div>
+          <div class="venue-card">
+            <div class="venue-icon">🏢</div>
+            <strong>Offices</strong>
+            <p style="font-size:0.8rem;color:var(--ink-muted);margin-top:4px;">Access badges, wallets, laptops</p>
+          </div>
+          <div class="venue-card">
+            <div class="venue-icon">🛍️</div>
+            <strong>Malls</strong>
+            <p style="font-size:0.8rem;color:var(--ink-muted);margin-top:4px;">Phones, bags, parking keys</p>
+          </div>
+          <div class="venue-card">
+            <div class="venue-icon">🚆</div>
+            <strong>Stations</strong>
+            <p style="font-size:0.8rem;color:var(--ink-muted);margin-top:4px;">Backpacks, luggage, passes</p>
+          </div>
+          <div class="venue-card">
+            <div class="venue-icon">🌳</div>
+            <strong>Public Spaces</strong>
+            <p style="font-size:0.8rem;color:var(--ink-muted);margin-top:4px;">Accessories, earbuds, documents</p>
+          </div>
+        </div>
+
+        <div class="privacy-banner">
+          <div>
+            <h3>Privacy-First Verification</h3>
+            <p>
+              FINDORA shows only the information needed to identify and safely return an item. Full contact numbers, emails, and private ownership clues stay hidden until an Admin or Moderator verifies the claim.
+            </p>
+          </div>
+          <a href="report.html" class="btn btn-primary">Post a Secure Report</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="module" src="assets/js/pages/home.js"></script>
+</body>
+</html>
