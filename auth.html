@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In &amp; Register – FINDORA</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <h1>Account Access &amp; Role Demo</h1>
+        <p>Sign in, register a new account, or test FINDORA with instant User, Moderator, and Admin role profiles.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container report-layout">
+        <!-- Left: Login / Register Card -->
+        <div class="card">
+          <div class="card-body">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px;">
+              <div class="segmented-tabs" id="auth-mode-tabs">
+                <button type="button" class="seg-tab active" data-mode="login">Sign In</button>
+                <button type="button" class="seg-tab" data-mode="register">Create Account</button>
+              </div>
+              <span class="mono" style="font-size:0.75rem;color:var(--ink-muted);">Frontend Auth Preview</span>
+            </div>
+
+            <!-- Login Form (Common for User, Moderator & Admin) -->
+            <form id="login-form" style="display:flex;flex-direction:column;gap:14px;">
+              <div class="form-group">
+                <label class="form-label">
+                  Login Role *
+                  <span class="form-hint">Common login for all 3 dashboards</span>
+                </label>
+                <div class="segmented-tabs" id="login-role-tabs" style="width:100%;display:grid;grid-template-columns:repeat(3,1fr);">
+                  <button type="button" class="seg-tab active" data-login-role="user">User</button>
+                  <button type="button" class="seg-tab" data-login-role="moderator">Moderator</button>
+                  <button type="button" class="seg-tab" data-login-role="admin">Admin</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="login-email">Registered Email *</label>
+                <input id="login-email" type="email" class="form-control" required value="dhanushya@campus.edu" placeholder="dhanushya@campus.edu">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="login-password">
+                  Password *
+                  <span class="form-hint">Demo password: <code>demo1234</code></span>
+                </label>
+                <input id="login-password" type="password" class="form-control" required value="demo1234" placeholder="Enter password">
+              </div>
+              <button type="submit" class="btn btn-primary btn-lg" id="login-submit-btn">Sign In as User</button>
+            </form>
+
+            <!-- Register Form (Supports User, Moderator & Admin) -->
+            <form id="register-form" style="display:none;flex-direction:column;gap:14px;">
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="reg-name">Full Name *</label>
+                  <input id="reg-name" type="text" class="form-control" required placeholder="e.g., Sneha Verma">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="reg-role">Account Role *</label>
+                  <select id="reg-role" class="form-control" required>
+                    <option value="user">User (Report &amp; Claim Items)</option>
+                    <option value="moderator">Moderator (Review &amp; Handover)</option>
+                    <option value="admin">Admin (Verify Claims &amp; Manage)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="reg-org">College / Office / Space *</label>
+                <input id="reg-org" type="text" class="form-control" required placeholder="e.g., Metro Engineering College">
+              </div>
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="reg-email">Email Address *</label>
+                  <input id="reg-email" type="email" class="form-control" required placeholder="you@domain.com">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="reg-phone">Phone Number *</label>
+                  <input id="reg-phone" type="tel" class="form-control" required placeholder="+91 98765 00000">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="reg-password">Password *</label>
+                <input id="reg-password" type="password" class="form-control" required minlength="6" placeholder="Minimum 6 characters">
+              </div>
+              <button type="submit" class="btn btn-navy btn-lg">Create Account &amp; Open Dashboard</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Right: Demo Role Switcher & Session Info -->
+        <aside style="display:flex;flex-direction:column;gap:16px;">
+          <div class="card">
+            <div class="card-body">
+              <h3 style="font-size:1.05rem;margin-bottom:8px;">Current Active Session</h3>
+              <div id="current-session-box" style="margin-bottom:14px;"></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <a href="dashboard.html" class="btn btn-primary btn-sm">Open Dashboard</a>
+                <button type="button" class="btn btn-outline btn-sm" id="logout-btn">Sign Out</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-body">
+              <h3 style="font-size:1.05rem;margin-bottom:6px;">Instant Role Switch (Demo Accounts)</h3>
+              <p style="font-size:0.84rem;color:var(--ink-secondary);margin-bottom:14px;">
+                Test each role defined in the FINDORA blueprint without typing credentials:
+              </p>
+              <div id="demo-accounts-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-body" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+              <div>
+                <strong style="font-size:0.9rem;">Reset Sample Data</strong>
+                <p style="font-size:0.78rem;color:var(--ink-muted);">Restore original demo items, claims, and notifications.</p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="reset-demo-btn">Reset</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="module" src="assets/js/pages/auth.js"></script>
+</body>
+</html>
