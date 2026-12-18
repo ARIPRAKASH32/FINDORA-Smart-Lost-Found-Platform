@@ -1,0 +1,7 @@
+# Exclude backend, database, and API testing folders — frontend-only repository
+backend/
+database/
+postman/
+README.md
+.DS_Store
+Thumbs.db
