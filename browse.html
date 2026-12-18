@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browse &amp; Smart Match – FINDORA</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">
+          <div>
+            <h1>Browse Lost &amp; Found Listings</h1>
+            <p>Search verified public reports, inspect smart match suggestions, and submit ownership claims.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline" id="toggle-matches-panel">Smart Match Pairs</button>
+            <a href="report.html" class="btn btn-primary">+ Report Item</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- Smart Suggested Matches Drawer -->
+        <div id="smart-matches-section" class="card" style="display:none;margin-bottom:24px;border-color:#fcd34d;background:#fffdf5;">
+          <div class="card-body">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap;">
+              <div>
+                <div class="section-eyebrow" style="color:var(--warn-ink);">Step 03 – Automated Pairing</div>
+                <h2 style="font-size:1.2rem;">Suggested Lost &harr; Found Matches</h2>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" id="close-matches-panel">Hide Panel</button>
+            </div>
+            <div id="smart-matches-list" style="display:flex;flex-direction:column;gap:12px;"></div>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filter-bar">
+          <div class="filter-grid">
+            <div class="form-group">
+              <label class="form-label" for="filter-search">Search Keyword</label>
+              <input id="filter-search" type="search" class="form-control" placeholder="ID, title, location, keyword...">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="filter-type">Report Type</label>
+              <select id="filter-type" class="form-control">
+                <option value="ALL">All Types</option>
+                <option value="LOST">Lost Only</option>
+                <option value="FOUND">Found Only</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="filter-category">Category</label>
+              <select id="filter-category" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="filter-venue">Space</label>
+              <select id="filter-venue" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="filter-status">Status</label>
+              <select id="filter-status" class="form-control"></select>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:12px;border-top:1px solid var(--border-light);flex-wrap:wrap;gap:10px;">
+            <span id="results-count" style="font-size:0.86rem;color:var(--ink-secondary);font-weight:600;"></span>
+            <button type="button" class="btn btn-ghost btn-sm" id="clear-filters-btn">Clear Filters</button>
+          </div>
+        </div>
+
+        <!-- Results Grid -->
+        <div class="items-grid" id="browse-items-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="module" src="assets/js/pages/browse.js"></script>
+</body>
+</html>
